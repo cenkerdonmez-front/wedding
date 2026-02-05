@@ -21,7 +21,7 @@ const bodyFont = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Elena & David | Wedding",
+  title: "Beyza & Cenk | Wedding",
   description: "Join us for our wedding celebration.",
 };
 
