@@ -1,5 +1,0 @@
-name = "wedding"
-compatibility_date = "2026-02-05"
-
-[pages]
-pages_build_output_dir = ".vercel/output/static"
