@@ -1,5 +1,6 @@
 "use client";
 
+import { Volume2, VolumeX } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const WEDDING_DATE = new Date("2026-06-28T17:00:00");
@@ -96,7 +97,7 @@ export default function Home() {
 
     window.setTimeout(() => {
       setShowMain(true);
-    }, 3000);
+    }, 4500);
   };
 
   const toggleAudio = async () => {
@@ -120,7 +121,7 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[color:var(--background)] text-[color:var(--foreground)]">
+    <div className="relative min-h-screen bg-background text-foreground">
       <audio
         ref={audioRef}
         preload="auto"
@@ -156,64 +157,44 @@ export default function Home() {
 
       {showMain && (
         <main className="wedding-shell relative z-10">
-          <div className="pointer-events-none absolute inset-0 z-10">
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute left-0 top-[6%] h-[300px] w-auto object-contain object-left opacity-45 md:h-[460px] scale-x-[-1]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute left-0 top-[24%] h-[260px] w-auto object-contain object-left opacity-50 md:h-[420px] scale-x-[-1]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute left-0 top-[44%] h-[320px] w-auto object-contain object-left opacity-40 md:h-[500px] scale-x-[-1]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute left-0 top-[64%] h-[300px] w-auto object-contain object-left opacity-45 md:h-[460px] scale-x-[-1]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute left-0 top-[82%] h-[260px] w-auto object-contain object-left opacity-50 md:h-[400px] scale-x-[-1]"
-            />
-
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute right-0 top-[2%] h-[280px] w-auto object-contain object-right opacity-50 md:h-[450px]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute right-0 top-[18%] h-[350px] w-auto object-contain object-right opacity-40 md:h-[550px]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute right-0 top-[38%] h-[260px] w-auto object-contain object-right opacity-45 md:h-[420px]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute right-0 top-[55%] h-[320px] w-auto object-contain object-right opacity-35 md:h-[500px]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute right-0 top-[75%] h-[280px] w-auto object-contain object-right opacity-50 md:h-[450px]"
-            />
-            <img
-              src="/floral-border-J4FzR5M8.png"
-              alt=""
-              className="absolute right-0 top-[90%] h-[350px] w-auto object-contain object-right opacity-40 md:h-[550px]"
-            />
+          {/* Left floral strip — connected overlapping segments */}
+          <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-[min(180px,22vw)] md:w-[220px]">
+            {[0, 22, 44, 66, 88].map((top) => (
+              <img
+                key={`left-${top}`}
+                src="/floral-border-J4FzR5M8.png"
+                alt=""
+                className="floral-segment absolute left-0 w-full object-contain object-left opacity-50 scale-x-[-1]"
+                style={{ top: `${top}%`, height: "30%" }}
+              />
+            ))}
           </div>
+          {/* Right floral strip — connected overlapping segments */}
+          <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-[min(180px,22vw)] md:w-[220px]">
+            {[0, 22, 44, 66, 88].map((top) => (
+              <img
+                key={`right-${top}`}
+                src="/floral-border-J4FzR5M8.png"
+                alt=""
+                className="floral-segment absolute right-0 w-full object-contain object-right opacity-50"
+                style={{ top: `${top}%`, height: "30%" }}
+              />
+            ))}
+          </div>
+
+          {/* Mute / Unmute — fixed so it stays clickable above overlays */}
+          <button
+            type="button"
+            onClick={toggleAudio}
+            className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[color:var(--neutral-200)]/90 text-[color:var(--neutral-600)] shadow-soft backdrop-blur-sm transition-[color,transform] hover:scale-105 hover:text-[color:var(--primary)] focus:outline-none focus:ring-2 focus:ring-[color:var(--primary)] focus:ring-offset-2"
+            aria-label={isMuted ? "Sesi aç" : "Sesi kapat"}
+          >
+            {isMuted ? (
+              <VolumeX className="h-5 w-5" aria-hidden />
+            ) : (
+              <Volume2 className="h-5 w-5" aria-hidden />
+            )}
+          </button>
 
           <section className="relative min-h-screen overflow-hidden bg-[color:var(--background)]">
             <div className="hero-video absolute inset-0">
@@ -239,13 +220,15 @@ export default function Home() {
                   Evleniyoruz
                 </p>
                 <div className="mt-8 flex items-center justify-center gap-4 text-[color:var(--neutral-600)]">
+                <span className="font-display text-xl md:text-2xl">
+                    {heroDay}
+                  </span>
+                  <span className="text-[color:var(--neutral-300)]">|</span>
                   <span className="font-display text-sm md:text-base tracking-[0.15em]">
                     {heroMonth}
                   </span>
-                  <span className="text-[color:var(--neutral-300)]">|</span>
-                  <span className="font-display text-xl md:text-2xl">
-                    {heroDay}
-                  </span>
+                
+                 
                   <span className="text-[color:var(--neutral-300)]">|</span>
                   <span className="font-display text-sm md:text-base tracking-[0.15em]">
                     {heroWeekday}
@@ -378,15 +361,6 @@ export default function Home() {
           </footer>
         </main>
       )}
-
-      <button
-        type="button"
-        onClick={toggleAudio}
-        className="fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-[color:var(--primary)] text-[color:var(--primary-foreground)] shadow-lg transition-colors duration-300 hover:bg-[color:var(--dusty-rose)]"
-        aria-label={isMuted ? "Sesi aç" : "Sesi kapat"}
-      >
-        {isMuted ? "🔇" : "🔊"}
-      </button>
     </div>
   );
 }
